@@ -25,6 +25,12 @@ container.appendChild(items);
 
 buttonPanier.addEventListener('click',() => {
     console.log(produit.name +' ajouté au panier');
+    const produitExistant = panier.find(item => item.id === produit.id);
+
+if(produitExistant){
+    
+}
+
     panier.push(produit);
     localStorage.setItem('panier', JSON.stringify(panier));
 
@@ -35,7 +41,6 @@ buttonPanier.addEventListener('click',() => {
         return somme + produit.price;
     }, 0)
         console.log('ça vous fera un total de ' + total + ' FCFA');
-
 });
 
 });
