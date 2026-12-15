@@ -6,6 +6,7 @@ let produits = [
         brand : "HP",
         stock : 50,
         category : "PC",
+        quantité : 1
     },
     {
         id : 2,
@@ -14,6 +15,7 @@ let produits = [
         brand : "Dell",
         stock : 30,
         category : "PC",
+        quantité : 1
     },
     {
         id : 3,
@@ -22,6 +24,7 @@ let produits = [
         brand : "Lenovo",
         stock : 20,
         category : "PC",
+        quantité : 1
     },
     {
         id : 4,
@@ -30,6 +33,7 @@ let produits = [
         brand : "Asus",
         stock : 10,
         category : "PC",
+        quantité : 1
     },
     {
         id : 5,
@@ -38,6 +42,7 @@ let produits = [
         brand : "Samsung",
         stock : 15,
         category : "Smartphone",
+        quantité : 1
     },
     {
         id : 6,
@@ -46,6 +51,7 @@ let produits = [
         brand : "Apple",
         stock : 5,
         category : "Smartphone",
+        quantité : 1
     },
     {
         id : 7,
@@ -54,6 +60,7 @@ let produits = [
         brand : "Xiaomi",
         stock : 25,
         category : "Smartphone",
+        quantité : 1
     },
     {
         id : 8,
@@ -62,6 +69,7 @@ let produits = [
         brand : "Sony",
         stock : 40,
         category : "Headphones",
+        quantité : 1
     },
     {
         id : 9,
@@ -70,6 +78,7 @@ let produits = [
         brand : "Bose",
         stock : 35,
         category : "Headphones",
+        quantité : 1
     },
     {
         id : 10,
@@ -78,6 +87,7 @@ let produits = [
         brand : "JBL",
         stock : 60,
         category : "Speakers",
+        quantité : 1
     }
 
 ]

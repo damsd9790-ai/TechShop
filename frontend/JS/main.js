@@ -5,7 +5,7 @@ console.log(container);
 console.log('Nombre de produits : ' + produits.length);
 console.log('Nom du premier produit : ' + produits[0].name);
 
-
+//création d'une table vide
 const panier = JSON.parse(localStorage.getItem('panier') ||'[]');
 
 produits.forEach(produit => {
@@ -28,17 +28,18 @@ buttonPanier.addEventListener('click',() => {
     const produitExistant = panier.find(item => item.id === produit.id);
 
 if(produitExistant){
-    
+    produitExistant.quantite ++;
+} else {
+    panier.push({...produit, quantite: 1});
 }
 
-    panier.push(produit);
     localStorage.setItem('panier', JSON.stringify(panier));
 
     console.log('Nombre de produits dans le panier : ' + panier.length);
     console.log(panier);
 
     const total = panier.reduce((somme, produit) => {
-        return somme + produit.price;
+        return somme + produit.price * produit.quantite;
     }, 0)
         console.log('ça vous fera un total de ' + total + ' FCFA');
 });
