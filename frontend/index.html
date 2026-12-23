@@ -10,11 +10,13 @@
     
     <header>
         <h1 class="logo">TechShop</h1>
-        <ul>
-            <li>Accueil</li>
-            <li>Produits</li>
-            <li><a href="cart.html">Mon panier</a> <span id="cart-count"></span></li>
-        </ul>
+        <nav>
+            <ul>
+                <li>Accueil</li>
+                <li>Produits</li>
+                <li><a href="cart.html">Mon panier</a> <span id="cart-count">0</span></li>
+            </ul>
+        </nav>
     </header>
 
     <section>
@@ -22,6 +24,13 @@
         <p>Votre boutique de référence pour tout ce qui est technologie!</p>
 
     </section>
+    <input type="text" id="search-input" placeholder="Rechercher un produit...">
+    <select name="" id="category-filter">
+        <option value="">Toutes les catégories</option>
+        <option value="Smartphone">Smartphones</option>
+        <option value="PC">Ordinateurs</option>
+        <option value="Headphones">Casques audio</option>
+    </select>
     <section id="products-container">
 
     </section>
