@@ -2,23 +2,25 @@
 // 1. Sélection des éléments HTML
 const container = document.querySelector('#products-container');
 const searchInput = document.querySelector('#search-input');
+const categoryFilter = document.querySelector('#category-filter');
+const cartCount = document.querySelector('#cart-count');
 
 // 2. Récupération du panier depuis LocalStorage
 let panier = JSON.parse(localStorage.getItem('panier') || '[]');
+
+    //fonction du compteur dynamique de la pge d'acceuil
+    function actualiserCompteurPanier(){
+        const nombreArticles = panier.reduce((total, produit) =>{
+            return total + produit.quantite;
+        }, 0);
+        cartCount.textContent = nombreArticles;
+    }
 
 // 3. Fonction pour afficher les produits
 function afficherProduits(tableau) {
     // Vider le conteneur avant le nouvel affichage
     container.innerHTML = '';
 
-    //fonction du compteur dynamique de la pge d'acceuil
-    function actualiserCompteurPanier(){
-        const cartCount = document.querySelector('#cart-count');
-        const nombreArticles = panier.reduce((total, produit) =>{
-            return total + produit.quantite;
-        }, 0);
-        cartCount.textContent = nombreArticles;
-    }
 
     // Vérifier si aucun produit ne correspond
     if (tableau.length === 0) {
@@ -48,20 +50,23 @@ function afficherProduits(tableau) {
 
         container.appendChild(items);
 
-        // Gérer l'ajout au panier
+        // Gérer l'ajout au panier et du stock
         buttonPanier.addEventListener('click', () => {
             const produitExistant = panier.find(
                 item => item.id === produit.id
             );
-            if (produitExistant) {
+            if (produitExistant && produitExistant.quantite < produit.stock) {
                 produitExistant.quantite++;
-            } else {
+            } else if (produitExistant) {
+                alert('Stock insuffisant pour ce produit.');
+            } else if (produit.stock > 0) {
                 panier.push({
                     ...produit,
                     quantite: 1
                 });
+            }else {
+                alert('Stock insuffisant pour ce produit.');
             }
-
             // Enregistrer le panier
             localStorage.setItem('panier', JSON.stringify(panier));
             actualiserCompteurPanier();

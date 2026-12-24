@@ -1,0 +1,14 @@
+{
+  "name": "TechShop",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "https://github.com/damsd9790-ai/TechShop.git",
+  "author": "GHOST <damsd9790@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
