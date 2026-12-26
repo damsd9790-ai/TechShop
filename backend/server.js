@@ -1,14 +1,36 @@
 const express = require('express');
 const app = express();
-const port = 3000;
 
+const pool = require('./src/config/db.js');
+const authRoutes = require('./src/routes/authRoutes');
+
+const PORT = process.env.PORT || 3000;
+const { verifyToken } = require('./src/middlewares/authMiddleware.js');
+
+const {
+    verifyAdmin
+} = require('./src/middlewares/authMiddleware.js');
+
+const productRoutes = require('./src/routes/productRoutes');
+// Middleware
 app.use(express.json());
+app.use('/api/products', productRoutes);
 
+// Routes d'authentification
+app.use('/api/auth', authRoutes);
 
+// Accueil
 app.get('/', (req, res) => {
-    res.send('bienvenue sur le serveur backend de TechShop !');
+    res.send('Bienvenue sur le serveur backend de TechShop !');
 });
 
+app.get('/api/protected', verifyToken, (req, res) => {
+    res.json({
+        message: 'Accès autorisé !',
+        user: req.user
+    });
+});
+// Produits (temporairement en dur)
 app.get('/produits', (req, res) => {
     const produits = [
         {
@@ -30,9 +52,47 @@ app.get('/produits', (req, res) => {
             stock: 20
         }
     ];
+
     res.json(produits);
 });
 
-app.listen(port, () => {
-    console.log(`Server is running on http://localhost:${port}`);
+// Test PostgreSQL
+app.get('/test-db', async (req, res) => {
+    try {
+        const result = await pool.query('SELECT NOW()');
+
+        res.json({
+            message: 'PostgreSQL connecté !',
+            date: result.rows[0].now
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: 'Erreur de connexion'
+        });
+    }
 });
+
+// Création d'une commande
+app.post('/commande', (req, res) => {
+    const commande = req.body;
+
+    res.json({
+        message: 'Commande reçue avec succès !',
+        commande
+    });
+});
+
+app.get('/api/admin', verifyToken, verifyAdmin, (req, res) => {
+    res.json({
+        message: 'Bienvenue dans votre espace administrateur !'
+    });
+});
+
+// Démarrage du serveur (une seule fois)
+app.listen(PORT, () => {
+    console.log(`Serveur TechShop démarré sur http://localhost:${PORT}`);
+});
+
